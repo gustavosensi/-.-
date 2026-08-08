@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auxílio Mobile</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #05070a;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 94%;
+    max-width: 430px;
+    background: #0b0f14;
+    border: 1px solid #008cff;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 0 25px #008cff55;
+}
+
+h1 {
+    text-align: center;
+    color: #00aaff;
+    margin-bottom: 5px;
+    text-shadow: 0 0 10px #008cff;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.login input {
+    width: 100%;
+    padding: 13px;
+    background: #05070a;
+    color: white;
+    border: 1px solid #008cff;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: #008cff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+button:hover {
+    background: #00b7ff;
+}
+
+#painel {
+    display: none;
+}
+
+.funcao {
+    background: #080c11;
+    border: 1px solid #17212c;
+    border-radius: 12px;
+    padding: 13px;
+    margin: 10px 0;
+}
+
+.nome {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.valor {
+    color: #00aaff;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #008cff;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    background: #05070a;
+    color: white;
+    border: 1px solid #008cff;
+    border-radius: 7px;
+}
+
+.switch {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.switch input {
+    width: 20px;
+    height: 20px;
+    accent-color: #008cff;
+}
+
+.injetar {
+    margin-top: 18px;
+    background: linear-gradient(90deg, #0066ff, #00b7ff);
+    font-size: 17px;
+    box-shadow: 0 0 15px #008cff66;
+}
+
+.status {
+    text-align: center;
+    margin-top: 12px;
+    color: #00aaff;
+    min-height: 20px;
+}
+
+.aviso {
+    text-align: center;
+    color: #666;
+    font-size: 11px;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>⚡ AUXÍLIO MOBILE</h1>
+    <div class="subtitle">Painel visual • Produção Auxílio Mobile</div>
+
+    <!-- LOGIN -->
+    <div class="login" id="login">
+        <input type="password" id="senha" placeholder="Digite a senha">
+        <button onclick="entrar()">ENTRAR</button>
+        <div class="status" id="loginStatus"></div>
+    </div>
+
+    <!-- PAINEL -->
+    <div id="painel">
+
+        <div class="funcao">
+            <div class="nome">
+                <span>👁️ ESP</span>
+                <span class="valor" id="espValor">0</span>
+            </div>
+            <input type="range" min="0" max="100" value="0"
+                   oninput="espValor.innerText=this.value">
+        </div>
+
+        <div class="funcao">
+            <div class="nome">
+                <span>🎯 AimFOV</span>
+                <span class="valor" id="fovValor">0</span>
+            </div>
+            <input type="range" min="0" max="100" value="0"
+                   oninput="fovValor.innerText=this.value">
+        </div>
+
+        <div class="funcao">
+            <div class="switch">
+                <span>🔫 No-Recoil</span>
+                <input type="checkbox">
+            </div>
+        </div>
+
+        <div class="funcao">
+            <div class="switch">
+                <span>🎯 Aimlock</span>
+                <input type="checkbox">
+            </div>
+        </div>
+
+        <div class="funcao">
+            <div class="nome">
+                <span>🎯 Local da mira</span>
+            </div>
+
+            <select>
+                <option>Capa</option>
+                <option>Peito</option>
+                <option>Pescoço</option>
+            </select>
+        </div>
+
+        <div class="funcao">
+            <div class="nome">
+                <span>⚡ Sensibilidade</span>
+                <span class="valor" id="sensiValor">200</span>
+            </div>
+
+            <input type="range" min="0" max="200" value="200"
+                   oninput="sensiValor.innerText=this.value">
+        </div>
+
+        <button class="injetar" onclick="injetar()">
+            💉 INJETAR
+        </button>
+
+        <div class="status" id="status"></div>
+
+        <div class="aviso">
+            Interface demonstrativa — não modifica nem injeta arquivos no jogo.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function entrar() {
+
+    const senha = document.getElementById("senha").value;
+
+    if (senha === "123") {
+
+        document.getElementById("login").style.display = "none";
+        document.getElementById("painel").style.display = "block";
+
+    } else {
+
+        document.getElementById("loginStatus").innerText =
+            "❌ Senha incorreta";
+
+    }
+}
+
+function injetar() {
+
+    const status = document.getElementById("status");
+
+    status.innerText = "⏳ Preparando interface...";
+
+    setTimeout(() => {
+        status.innerText =
+            "✅ Configuração visual ativada!";
+    }, 1000);
+
+}
+
+</script>
+
+</body>
+</html>
